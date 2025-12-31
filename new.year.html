@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+  :root { 
+    --primary: #fdf5e6; 
+    --secondary: #e0c9a6; 
+    --accent: #8b0000; 
+    --gold: #ffd700;
+  }
+
+  body, html { 
+    margin: 0; padding: 0; background: #0f0f0f; overflow: hidden; height: 100%; 
+    font-family: 'Dancing Script', cursive; color: var(--primary); 
+  }
+  
+  body::after {
+    content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.15; pointer-events: none; z-index: 50;
+  }
+
+  #bg-elements, #fireworks-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  .vintage-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none; z-index: 20;
+  }
+
+  .floating-emoji {
+    position: absolute; font-size: 1.5rem; pointer-events: none; z-index: 3;
+    animation: floatUp var(--duration) linear infinite; opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.5; }
+    80% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+  }
+
+  .page {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; z-index: 10;
+    transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out; 
+    opacity: 0; transform: scale(0.95);
+    padding: 20px; box-sizing: border-box;
+  }
+  .active { display: flex; opacity: 1; transform: scale(1); }
+  .exit { opacity: 0; transform: scale(1.05); }
+
+  h1 { font-family: 'Great Vibes', cursive; font-size: clamp(2rem, 6vw, 3.5rem); color: var(--secondary); text-shadow: 2px 2px 10px rgba(0,0,0,0.5); margin: 10px; }
+  p { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 4vw, 1.25rem); color: var(--primary); margin: 10px; max-width: 900px; line-height: 1.5; align-self: center; }
+
+  .flower-corner { position: absolute; font-size: clamp(2rem, 10vw, 4rem); opacity: 0.3; pointer-events: none; color: var(--accent); }
+  .top-left { top: 20px; left: 20px; transform: rotate(-45deg); }
+  .bottom-right { bottom: 20px; right: 20px; transform: rotate(135deg); }
+
+  .btn-next, .btn-choice {
+    margin: 15px; padding: 10px 35px; border: 1px solid var(--secondary);
+    background: transparent; color: var(--secondary); font-size: 1.2rem; cursor: pointer; border-radius: 2px; 
+    font-family: 'Great Vibes', cursive; z-index: 30; transition: 0.5s;
+  }
+  .btn-next:hover { background: var(--secondary); color: #000; box-shadow: 0 0 15px var(--secondary); }
+
+  #ring { 
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+    font-size: 8rem; display: none; z-index: 100; filter: drop-shadow(0 0 30px var(--gold));
+  }
+  .ring-active { display: block !important; animation: ringEntrance 3s forwards ease-in-out; }
+  @keyframes ringEntrance {
+    0% { transform: translate(-50%, 20%) scale(0); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  }
+  .fade-out { opacity: 0 !important; transition: opacity 1s; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div class="vintage-overlay"></div>
+<canvas id="fireworks-canvas"></canvas>
+<div id="bg-elements"></div>
+<div id="ring">💍</div>
+
+<div id="page1" class="page active">
+  <h1>Hi Beautiful ✨</h1>
+  <p>I built this to show you how much I love you and what all the things we have been together, as we cross this year 2025!</p>
+  <button class="btn-next" onclick="nextPage(2)">Open My Heart</button>
+</div>
+
+<div id="page2" class="page">
+  <h1>You Are My Universe</h1>
+  <p>You were the first soul I loved unknowingly... I didn’t realize when or how it happened, it just did. The way you talked to me, the way you laughed at me and with me, felt so different from anything I had ever known. Love felt calm, safe, and real. I don’t just love you... I cherish you, respect you, and feel endlessly grateful that it’s you who walks beside me.</p>
+  <button class="btn-next" onclick="nextPage(3)">The Beginning</button>
+</div>
+
+<div id="page3" class="page">
+  <div class="flower-corner top-left">🌹</div><div class="flower-corner bottom-right">🌹</div>
+  <h1>The First Chapter</h1>
+  <p>Everything changed the day of the dance competition. What I saw then felt unreal—your expressions, your movements, and that smile completely shut me down. I finally gathered myself and told you, “Your dance was beautiful,” and you replied, “Thanks, Anna.” But my heart wanted more, so I reached out on Instagram, and from there, we truly began.</p>
+  <button class="btn-next" onclick="nextPage(4)">Our Days</button>
+</div>
+
+<div id="page4" class="page">
+  <div class="flower-corner top-left">🌸</div><div class="flower-corner bottom-right">🌸</div>
+  <h1>Beautiful Days</h1>
+  <p>Time began to flow like water whenever we talked. We laughed, giggled, and felt completely happy. I finally gathered the courage to propose to you on Instagram, and you asked me to do it in person—so I did, with a cap, at the back of our school near the practice room. You said, “A THOUSAND TIMES YES,” and everything started from there!</p>
+  <button class="btn-next" onclick="nextPage(5)">The Challenges</button>
+</div>
+
+<div id="page5" class="page">
+  <div class="flower-corner top-left">🌿</div><div class="flower-corner bottom-right">🌿</div>
+  <h1>Through The Storms</h1>
+  <p>Being away for my higher studies was one of the hardest things I’ve ever faced. Missing you every day, not being able to call or text freely wasn’t easy at all. The distance hurt deeply, but we never gave up. Those tough days only made our bond stronger, proving that what we have is real—not just in happiness, but even in pain.</p>
+  <button class="btn-next" onclick="nextPage(6)">Our Strength</button>
+</div>
+
+<div id="page6" class="page">
+  <div class="flower-corner top-left">🌺</div><div class="flower-corner bottom-right">🌺</div>
+  <h1>Laughter And Joy</h1>
+  <p>Even during the toughest days, we found moments of joy. Those short five-minute calls were enough to calm my heart. Despite the pain of being apart, we chose to smile and laugh. Those small moments of happiness during hard times are memories I will forever carry with me and never forget.</p>
+  <button class="btn-next" onclick="nextPage(7)">Today</button>
+</div>
+
+<div id="page7" class="page">
+  <div class="flower-corner top-left">🌷</div><div class="flower-corner bottom-right">🌷</div>
+  <h1>Many And More</h1>
+  <p>The love between us has never decreased. I still look at you the same way I did one year and seven months ago, with the same excitement and warmth. My dedication to you has remained constant, and my heart still chooses you every single day. My love grows stronger even in silence.</p>
+  <button class="btn-next" onclick="nextPage(8)">A Question</button>
+</div>
+
+<div id="page8" class="page">
+  <div id="questionArea">
+    <h1>Will you stay by my side?</h1>
+    <p>1 year and 7 months was just the beginning. I want forever. Will you be mine always?</p>
+    <button class="btn-choice" onclick="answerYes()">YES! ❤️</button>
+    <button class="btn-choice" style="opacity: 0.6;" onclick="alert('Try the other button! 😉')">No 😶</button>
+  </div>
+  <div id="yesAction" style="display:none; opacity:0; margin-top: 100px;">
+    <h1>Just being with you makes me so happy! 😭✨</h1>
+    <button class="btn-next" onclick="nextPage(9)">My Promise</button>
+  </div>
+</div>
+
+<div id="page9" class="page">
+  <h1>My Promise</h1>
+  <p style="font-size: 1.1rem;">I promise to stand by you through your smiles and your tears. I never want to be the reason for even a single tear in your eyes. I will protect your peace and support your dreams as if they were my own. No matter where life takes us, my heart will always remain a safe place where you can trust and feel truly loved.</p>
+  <button class="btn-next" onclick="nextPage(10)">Final Wish</button>
+</div>
+
+<div id="page10" class="page">
+  <h2 style="font-family: 'Playfair Display'; font-size: 1.8rem; color: var(--secondary); letter-spacing: 2px;">
+    HAPPY NEW YEAR, AND THIS WOULD HAVE BEEN BETTER IF I WERE WITH YOU NOW
+  </h2>
+  <h1 style="color: var(--primary); font-size: 3.5rem; margin-top: 20px;">I Love You Forever ❤️</h1>
+  <button class="btn-next" onclick="location.reload()" style="margin-top: 40px;">Replay Our Journey</button>
+</div>
+
+<script>
+  let currentPage = 1;
+  let emojiInterval;
+  const canvas = document.getElementById('fireworks-canvas');
+  const ctx = canvas.getContext('2d');
+  let fireworks = [];
+
+  window.onload = () => { startFloatingEmojis(); };
+
+  function startFloatingEmojis() {
+    emojiInterval = setInterval(() => {
+      const container = document.getElementById('bg-elements');
+      const emojis = ['✨', '🌹', '💖'];
+      const div = document.createElement('div');
+      div.className = 'floating-emoji';
+      div.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      div.style.left = Math.random() * 100 + 'vw';
+      div.style.setProperty('--duration', (Math.random() * 3 + 6) + 's');
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 8000);
+    }, 700);
+  }
+
+  function nextPage(num) {
+    const current = document.getElementById(`page${currentPage}`);
+    const next = document.getElementById(`page${num}`);
+    if (num >= 8) { clearInterval(emojiInterval); }
+    current.classList.add('exit');
+    setTimeout(() => {
+      current.classList.remove('active', 'exit');
+      document.getElementById('ring').classList.remove('ring-active');
+      next.style.display = 'flex';
+      void next.offsetWidth;
+      next.classList.add('active');
+    }, 1500);
+    currentPage = num;
+  }
+
+  function answerYes() {
+    document.getElementById('questionArea').classList.add('fade-out');
+    document.getElementById('ring').classList.add('ring-active');
+    startFireworks();
+    setTimeout(() => {
+      const action = document.getElementById('yesAction');
+      action.style.display = 'block';
+      setTimeout(() => action.style.opacity = '1', 100);
+    }, 2500);
+  }
+
+  function startFireworks() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; render(); }
+  function createParticle(x, y) {
+    return { x, y, color: `hsl(${Math.random() * 30 + 30}, 70%, 70%)`, v: { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8 }, alpha: 1 };
+  }
+  function render() {
+    ctx.fillStyle = 'rgba(15, 15, 15, 0.1)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (Math.random() < 0.04) {
+      let x = Math.random() * canvas.width; let y = Math.random() * canvas.height / 2;
+      for(let i=0; i<25; i++) fireworks.push(createParticle(x, y));
+    }
+    fireworks.forEach((p, i) => {
+      p.x += p.v.x; p.y += p.v.y; p.alpha -= 0.01;
+      ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha;
+      ctx.fillRect(p.x, p.y, 2, 2);
+      if(p.alpha <= 0) fireworks.splice(i, 1);
+    });
+    requestAnimationFrame(render);
+  }
+</script>
+</body>
+</html>
